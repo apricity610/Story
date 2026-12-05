@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APRICITY | حكاية كل شهر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #EAE2D5;
+      --ivory-light: #F4EFE6;
+      --sage: #A4AD98;
+      --sage-dark: #7E8872;
+      --ink: #3B3A36;
+      --ink-soft: #68655E;
+      --border: rgba(126, 136, 114, 0.32);
+      --wa-green: #2E7D32;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.75;
+      padding: 18px 14px 50px;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 12px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sun-mark { width: 32px; height: 32px; margin: 0 auto 6px; color: var(--sage-dark); }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--sage-dark);
+    }
+    .policy-bar {
+      background-color: rgba(164, 173, 152, 0.2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .card {
+      background-color: var(--ivory-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+    }
+    h1, h2 { font-family: 'Amiri', serif; font-weight: 700; color: var(--ink); }
+    h1 { font-size: 1.45rem; margin-bottom: 8px; text-align: center; }
+    h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    p { font-size: 0.92rem; color: var(--ink-soft); }
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+    }
+    .pkg-badge {
+      display: inline-block;
+      background-color: var(--sage-dark);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+    }
+    .order-badge {
+      display: inline-block;
+      background-color: var(--ivory);
+      border: 1px solid var(--sage-dark);
+      color: var(--ink);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+    .timing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .time-opt {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--ink);
+      transition: 0.2s;
+    }
+    .time-opt.active {
+      background-color: var(--sage-dark);
+      color: #fff;
+      border-color: var(--sage-dark);
+      font-weight: 500;
+    }
+    .time-opt .ico { display: block; font-size: 1.2rem; margin-bottom: 3px; }
+    .date-selectors { display: grid; gap: 8px; margin-top: 8px; }
+    .cols-3 { grid-template-columns: 1fr 1.3fr 1.1fr; }
+    .cols-2 { grid-template-columns: 1.3fr 1.1fr; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    input[type="text"] { margin-top: 8px; }
+    textarea { min-height: 135px; resize: vertical; line-height: 1.8; margin-top: 8px; }
+    .inspire-toggle {
+      width: 100%;
+      background-color: rgba(164, 173, 152, 0.24);
+      border: 1px dashed var(--sage-dark);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 11px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 14px 0 8px;
+    }
+    .inspire-box {
+      display: none;
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .inspire-box.open { display: block; }
+    .idea-item {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .idea-item:last-child { border-bottom: none; }
+    .idea-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+    .idea-desc { font-size: 0.84rem; color: var(--ink-soft); margin: 3px 0 6px; }
+    .idea-use {
+      display: inline-block;
+      background-color: var(--sage-dark);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .nav-btns { display: flex; gap: 10px; margin-top: 14px; }
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary { background-color: var(--sage-dark); color: #fff; }
+    .btn-wa { background-color: var(--wa-green); color: #fff; font-weight: 700; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline { background-color: transparent; border: 1px solid var(--sage-dark); color: var(--ink); }
+    .save-draft-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 9px;
+      border-radius: 9px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    .summary-item {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .summary-head { font-weight: 700; color: var(--sage-dark); font-size: 0.9rem; margin-bottom: 4px; }
+    .summary-body { font-size: 0.9rem; white-space: pre-line; }
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .pkg-btn {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg class="sun-mark" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 34 A20 20 0 0 1 52 34" />
+        <line x1="6" y1="34" x2="58" y2="34" />
+        <line x1="32" y1="6" x2="32" y2="11" />
+        <line x1="16" y1="12" x2="19.5" y2="15.5" />
+        <line x1="48" y1="12" x2="44.5" y2="15.5" />
+      </svg>
+      <div class="brand-name">APRICITY</div>
+      <div class="tagline">make every moment meaningful</div>
+    </header>
+
+    <div class="policy-bar" id="policyBar"></div>
+
+    <!-- شاشة الانتهاء بعد انتهاء المهلة -->
+    <section class="card hidden" id="stepExpired" style="text-align:center;">
+      <h1>انتهت مهلة التعديل المتاحة</h1>
+      <p style="margin:10px 0 16px;">
+        لضمان سرعة طباعة وتجهيز صندوقك في الوقت المحدد، تُغلق صفحة التعديل تلقائياً بعد انتهاء المهلة. تواصل معنا عبر واتساب لإعادة تنشيط مسودتك.
+      </p>
+      <button class="btn btn-wa" style="width:100%;" onclick="contactForRenew()">
+        تواصل مع APRICITY عبر واتساب لتمديد المهلة 💬
+      </button>
+    </section>
+
+    <!-- شاشة البداية -->
+    <section class="card" id="stepStart" style="text-align:center;">
+      <h1>حكاية كل شهر</h1>
+      <div class="badges-row">
+        <span class="order-badge hidden" id="orderBadgeStart"></span>
+        <span class="pkg-badge" id="pkgLabel">باقة 12 شهراً (12 تجربة)</span>
+      </div>
+      <p style="text-align:right;">
+        أهلاً بك.. هنا تصنع <strong>تجارب ومشاعر</strong> تدوم لأشهر قادمة. حدّد موعد فتح كل ظرف، واستلهم من مكتبة الأفكار، واكتب رسالتك لنقوم بطباعتها وتغليفها داخل الأظرف وتجهيز صندوقك بالكامل.
+      </p>
+
+      <div id="manualPkgBox" class="hidden">
+        <p style="margin-top:12px; font-weight:700;">اختر الباقة المطلوبة:</p>
+        <div class="pkg-grid">
+          <div class="pkg-btn" onclick="selectPkg(6)"><strong>باقة 6 أشهر</strong><br><small>6 أظرف</small></div>
+          <div class="pkg-btn" onclick="selectPkg(12)"><strong>باقة 12 شهراً</strong><br><small>12 ظرفاً</small></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn" style="width:100%; margin-top:16px;" onclick="beginEditor()">
+        ابدأ إعداد التجربة الأولى
+      </button>
+    </section>
+
+    <!-- شاشة إعداد كل ظرف -->
+    <section class="card hidden" id="stepEditor">
+      <div class="progress-bar">
+        <span id="envCounter">التجربة 1 من 12</span>
+        <span id="autoSaveBadge" style="font-weight:400; font-size:0.8rem;">محفوظ تلقائياً ✓</span>
+      </div>
+
+      <h2 id="envHeading">الظرف الأول</h2>
+      <p>اختر توقيت فتح هذا الظرف:</p>
+
+      <div class="timing-grid">
+        <div class="time-opt active" id="opt-date" onclick="setTimingType('date')">
+          <span class="ico">📅</span>تاريخ محدد<br><small>(لمناسبة)</small>
+        </div>
+        <div class="time-opt" id="opt-month" onclick="setTimingType('month')">
+          <span class="ico">🌙</span>بداية الشهر
+        </div>
+        <div class="time-opt" id="opt-any" onclick="setTimingType('any')">
+          <span class="ico">✨</span>افتح متى شئت
+        </div>
+      </div>
+
+      <!-- حقول التاريخ -->
+      <div id="dateFieldsBox"></div>
+      <input type="text" id="extraNote" oninput="handleInput()" placeholder="اسم المناسبة (مثال: يوم ميلادك، ذكرى زواجنا)" />
+
+      <!-- مكتبة الإلهام -->
+      <button class="inspire-toggle" id="inspireBtn" onclick="toggleIdeas()">
+        💡 إلهام لما تكتب (15 تجربة مخصصة لهذا الخيار)
+      </button>
+      <div class="inspire-box" id="ideasBox"></div>
+
+      <textarea id="envMessage" oninput="handleInput()" placeholder="اكتب رسالتك هنا، أو أضف فكرة من مكتبة الإلهام وادمجها مع كلماتك..."></textarea>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" id="prevBtn" onclick="prevEnv()">السابق</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextEnv()" disabled>التالي</button>
+      </div>
+
+      <button class="save-draft-btn" onclick="saveAndNotify()">
+        💾 حفظ مسودتي والعودة لاحقاً (خلال المهلة المتاحة)
+      </button>
+      <p id="draftMsg" style="text-align:center; font-size:0.82rem; color:var(--sage-dark); margin-top:6px;"></p>
+    </section>
+
+    <!-- شاشة الملخص النهائي -->
+    <section class="card hidden" id="stepSummary">
+      <h1>اكتملت حكايتك 🤍</h1>
+      <div class="badges-row">
+        <span class="order-badge hidden" id="orderBadgeSummary"></span>
+      </div>
+      <p style="margin-bottom: 12px;">
+        راجع تجاربك ومواعيدها أدناه، ثم أرسلها مباشرة إلى واتساب <strong>APRICITY</strong> لاعتماد الطباعة والتغليف، واحفظ الرابط لديك لتتذكر مواعيد الهدايا:
+      </p>
+
+      <div id="summaryList"></div>
+
+      <button class="btn btn-wa" style="width:100%; margin-top:10px;" onclick="sendToWhatsApp()">
+        إرسال الرسائل مباشرة إلى واتساب APRICITY 💬
+      </button>
+
+      <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="copyShareLink()">
+        نسخ رابط رسائلي (للاحتفاظ به في جوالك)
+      </button>
+      <p id="copyFeedback" style="text-align:center; color:var(--sage-dark); font-size:0.85rem; margin-top:8px;"></p>
+
+      <button class="btn btn-outline" id="backEditBtn" style="width:100%; margin-top:10px;" onclick="editAgain()">
+        تعديل الرسائل
+      </button>
+    </section>
+  </div>
+
+  <script>
+    const STORE_WHATSAPP = '966551091321';
+
+    const library = {
+      date: [
+        { title: "1. هدية تحمل اسمك", desc: "قطعة إكسسوار، محفظة، ساعة أو هدية شخصية تحمل الاسم أو الأحرف الأولى.", msg: "اخترت لك شيئاً يحمل جزءاً منك، ليكون معك ويذكّرك دائماً بأن هناك من يهتم بأدق تفاصيلك." },
+        { title: "2. عطر يحمل ذكرى", desc: "اختيار عطر مميز ليرتبط بذكرى هذا التاريخ.", msg: "أردت لهذا اليوم رائحة لا تشبه غيره، كلما شممتها تذكّرت هذه اللحظة الجميلة." },
+        { title: "3. صندوق ذكريات", desc: "صندوق صغير يحتوي صوراً وتذاكر ورسائل وأشياء تحتفظ بقصتكما.", msg: "جمعت لك بعض اللحظات التي أحبها، لأن بعض الذكريات تستحق أن نحتفظ بها بين أيدينا." },
+        { title: "4. صورة تستحق أن تُعلّق", desc: "صورة مطبوعة ومؤطرة تجمعكما أو توثق لحظة مميزة.", msg: "هناك لحظات نتمنى لو تتوقف قليلاً، فاخترت لك واحدة منها لتبقى أمام عينيك." },
+        { title: "5. رحلة إلى مكان جديد", desc: "حجز رحلة أو إقامة قصيرة أو عطلة نهاية أسبوع.", msg: "هذه المرة لن نهدي بعضنا شيئاً نحتفظ به، بل وقتاً نصنع فيه ذكريات جديدة." },
+        { title: "6. تذاكر لتجربة منتظرة", desc: "تذاكر حفل أو فعالية أو مباراة أو نشاط يحبه الشخص.", msg: "عرفت أنك تتمنى خوض هذه التجربة، فأردت أن أكون جزءاً من فرحتك بها." },
+        { title: "7. كتاب مع إهداء خاص", desc: "اختيار كتاب يناسب اهتماماته وكتابة إهداء في صفحته الأولى.", msg: "قد تنتهي صفحات هذا الكتاب، لكن أتمنى أن تبقى كلماتي في صفحته الأولى معك." },
+        { title: "8. قطعة فنية تحكي قصتنا", desc: "لوحة أو رسم مخصص لمكان أو موقف أو رمز يجمعكما.", msg: "لم أختر لك لوحة جميلة فقط، بل اخترت شيئاً يحمل حكاية لا يعرف تفاصيلها إلا نحن." },
+        { title: "9. قطعة أنيقة اخترتها لك", desc: "حقيبة أو وشاح أو ساعة أو قطعة ملابس تناسب ذوق الشخص.", msg: "رأيتها وتخيلتك تستخدمها، فشعرت أنها تستحق أن تكون هديتك في هذا اليوم." },
+        { title: "10. صندوق من مذاقاتك المفضلة", desc: "تجميع القهوة والشوكولاتة والحلويات والأطعمة التي يحبها الشخص.", msg: "أعرف الأشياء الصغيرة التي ترسم ابتسامتك، لذلك جمعتها لك في صندوق واحد." },
+        { title: "11. نبتة ليوم لا يُنسى", desc: "نبتة منزلية أو شجرة صغيرة مع بطاقة تحمل تاريخ المناسبة.", msg: "لتكبر هذه النبتة مع الأيام، وتذكّرك أن الأشياء الجميلة تحتاج وقتاً وعناية." },
+        { title: "12. هدية ترافق شغفك", desc: "مستلزم مرتبط بهوايته، مثل التصوير أو الرياضة أو الرسم أو القراءة.", msg: "أحب أن أراك تفعل الأشياء التي تحبها، وهذه هدية صغيرة لترافق شغفك." },
+        { title: "13. ذكرى محفورة", desc: "ميدالية أو سوار أو قطعة تذكارية تحمل تاريخاً أو عبارة خاصة.", msg: "هذا التاريخ مرّ مرة واحدة، لكن أردت أن يبقى معك دائماً." },
+        { title: "14. وردة ورسالة مخفية", desc: "باقة ورد طبيعية أو مجففة مع رسالة شخصية مخبأة بداخلها.", msg: "الورد سيذبل يوماً، لكن السبب الذي جعلني أختاره لك لن يتغير." },
+        { title: "15. مفاجأة اليوم الكبير", desc: "هدية استثنائية أو مفاجأة أكبر من المعتاد تناسب أهمية المناسبة.", msg: "احتفظت بهذه المفاجأة لهذا اليوم تحديداً، لأن بعض الأيام تستحق احتفالاً مختلفاً." }
+      ],
+      month: [
+        { title: "1. قهوتك في بداية الشهر", desc: "تقديم قهوته المفضلة أو إعدادها له.", msg: "شهر جديد، وأول أمنياتي أن تبدأ أيامك براحة وابتسامة. قهوتك اليوم عليّ." },
+        { title: "2. فطور صباحي مفاجئ", desc: "إعداد فطور مميز أو طلبه من مطعمه المفضل.", msg: "أردت أن تكون أول وجبة في شهرك مختلفة قليلاً، فأنت تستحق أن تبدأ أيامك بالدلال." },
+        { title: "3. وردة وأمنية جديدة", desc: "وردة واحدة مع أمنية مكتوبة للشهر الجديد.", msg: "وردة صغيرة لبداية شهر جديد، وأمنية كبيرة بأن يحمل لك أياماً تشبه قلبك." },
+        { title: "4. حلوى تحلّي أيامك", desc: "قطعة حلوى أو شوكولاتة يحبها الشخص.", msg: "شيء حلو لبداية شهر جديد، لأنني أتمنى أن تكون أيامك القادمة أحلى." },
+        { title: "5. موعد سينما", desc: "تذكرتان لفيلم يختاره الشخص.", msg: "هذا الشهر نضيف ذكرى جديدة إلى قائمتنا، وهذه المرة الشاشة تختار لنا الحكاية." },
+        { title: "6. صورة من الشهر الماضي", desc: "طباعة صورة من أجمل لحظة عشتماها خلال الشهر السابق.", msg: "قبل أن نبدأ حكاية شهر جديد، أردت أن نحتفظ بذكرى جميلة من الشهر الذي مضى." },
+        { title: "7. نبتة صغيرة لأيامك", desc: "تقديم نبتة صغيرة للمكتب أو المنزل.", msg: "شيء صغير ينمو مع بداية شهرك، أتمنى أن تنمو معه أحلامك أيضاً." },
+        { title: "8. كوب يحمل لمستك", desc: "كوب شخصي بتصميم مميز مع مشروبه المفضل.", msg: "لكوبك القادم حكاية جديدة، أتمنى أن ترافقك لحظات جميلة في كل صباح." },
+        { title: "9. قسيمة تسوق صغيرة", desc: "بطاقة شراء أو مبلغ رمزي يختار به شيئاً يحبه.", msg: "اختر لنفسك شيئاً يسعدك هذا الشهر، فلا تحتاج مناسبة حتى تستحق هدية." },
+        { title: "10. جلسة استرخاء", desc: "جلسة مساج أو سبا أو تجربة استرخاء.", msg: "أعرف أن الأيام قد تكون مزدحمة، لذلك أردت أن تبدأ شهرك بوقت مخصص لنفسك." },
+        { title: "11. تجربة مطعم جديد", desc: "دعوة لتجربة مطعم أو طبق لم يسبق لكما تجربته.", msg: "هذا الشهر دعنا نجرب شيئاً جديداً، مكاناً لم نزره وطبقاً لم نتذوقه بعد." },
+        { title: "12. رسالة صوتية خاصة", desc: "تسجيل رسالة صوتية قصيرة تحمل كلمات امتنان أو تشجيع.", msg: "لا توجد هدية كبيرة اليوم، فقط صوتي لأقول لك إنني أتمنى لك شهراً جميلاً، وأني فخور بك." },
+        { title: "13. قائمة أغاني الشهر", desc: "إعداد قائمة أغنيات أو مقطوعات صوتية تناسب ذوق الشخص.", msg: "اخترت لك بعض الأغاني لترافق أيامك القادمة، وكل واحدة منها تذكرني بشيء جميل." },
+        { title: "14. نزهة في بداية الشهر", desc: "موعد للمشي أو نزهة قصيرة في مكان هادئ.", msg: "لنمنح هذا الشهر بداية مختلفة، بعض الهواء النقي وحديث جميل ووقت لنا." },
+        { title: "15. ظرف أمنيات الشهر", desc: "ورقة تحتوي ثلاثة أهداف أو أمنيات للشهر، مع رسالة دعم وتشجيع.", msg: "هذه بداية شهر جديد، أتمنى أن تقترب فيه من شيء طالما أردته، وسأكون سعيداً بكل خطوة تخطوها." }
+      ],
+      any: [
+        { title: "1. خمسة أشياء أحبها فيك", desc: "كتابة خمسة أشياء مميزة في شخصية الشخص قد لا ينتبه إليها.", msg: "هناك تفاصيل فيك أحبها أكثر مما تتخيل، بعضها تلاحظه وبعضها ربما لم يخطر ببالك يوماً." },
+        { title: "2. اعتراف لم أقله من قبل", desc: "مشاركة اعتراف شخصي أو شعور جميل لم يسبق التعبير عنه.", msg: "هناك شيء أردت أن أخبرك به منذ فترة، وربما لم أجد اللحظة المناسبة لقوله." },
+        { title: "3. ذكرى أتمنى إعادتها", desc: "استرجاع موقف جميل والتعبير عن الرغبة في تكراره.", msg: "لو أتيحت لي فرصة إعادة يوم واحد من أيامنا، لاخترت ذلك اليوم دون تردد." },
+        { title: "4. أسباب امتناني لوجودك", desc: "كتابة مجموعة من الأسباب التي تجعل وجود الشخص مهماً في حياتك.", msg: "أحياناً ننشغل عن قول الأشياء الجميلة، لذلك كتبت لك بعض الأسباب التي تجعلني ممتناً لوجودك." },
+        { title: "5. وعد للمستقبل", desc: "كتابة وعد شخصي يمكن تحقيقه خلال الفترة القادمة.", msg: "أعدك أن نخصص وقتاً لشيء طالما تحدثنا عنه، وأن نحوله من مجرد أمنية إلى ذكرى حقيقية." },
+        { title: "6. رسالة من القلب", desc: "كتابة رسالة حرة وصادقة تصف مكانة الشخص دون مناسبة.", msg: "لم أكتب هذه الرسالة لأن هناك مناسبة، بل لأن بعض المشاعر تستحق أن تُكتب دون انتظار مناسبة." },
+        { title: "7. اختيار التجربة القادمة", desc: "قسيمة تمنح الشخص حرية اختيار تجربة مشتركة.", msg: "هذه المرة الاختيار لك بالكامل، اختر التجربة وأنا أتكفل بتحويلها إلى ذكرى." },
+        { title: "8. أشياء لم نجربها معاً بعد", desc: "كتابة خمسة أشياء تتمنى تجربتها مع هذا الشخص.", msg: "ما زالت أمامنا أشياء كثيرة لم نعشها بعد، وهذه قائمة صغيرة من مغامرات أتمنى أن تجمعنا." },
+        { title: "9. رسالة فخر بك", desc: "التعبير عن الفخر بصفة أو إنجاز أو موقف يميز الشخص.", msg: "قد لا تدرك كم أفتخر بك، لكنني أرى محاولاتك وتعبك وتقدمك، وأتمنى ألا تتوقف عن الإيمان بنفسك." },
+        { title: "10. سؤال لم أسألك إياه من قبل", desc: "طرح سؤال عميق يفتح حواراً جديداً بين الطرفين.", msg: "لو استطعت أن تعيش لحظة واحدة من حياتك مرة أخرى، فما اللحظة التي ستختارها؟ أريد أن أسمع حكايتك." },
+        { title: "11. قائمة أمنيات مشتركة", desc: "كتابة أحلام وأمنيات يتمنى الطرفان تحقيقها معاً.", msg: "دعنا نكتب الأشياء التي نحلم بها، حتى لو بدت بعيدة، فربما يأتي يوم ونعود لهذه الورقة ونبتسم." },
+        { title: "12. يوم على اختيارك", desc: "قسيمة تمنح الشخص حرية اختيار تفاصيل يوم مشترك بالكامل.", msg: "اليوم لا توجد خطط جاهزة ولا اختيارات مني، أنت تختار كيف نقضي يومنا." },
+        { title: "13. أثر وجودك في حياتي", desc: "وصف التغييرات الجميلة التي أحدثها هذا الشخص في حياتك.", msg: "قبل أن أعرفك كانت أيامي مختلفة، وهناك أشياء كثيرة أصبحت أجمل منذ أصبحت جزءاً منها." },
+        { title: "14. تحدي صناعة ذكرى", desc: "اتفاق على صناعة ذكرى جديدة وغير مألوفة خلال الفترة القادمة.", msg: "لدينا مهمة صغيرة: أن نصنع ذكرى جديدة لا تشبه أي ذكرى سابقة، ونحتفظ بتفاصيلها لنعود إليها لاحقاً." },
+        { title: "15. لأنك تستحق أن تعرف", desc: "رسالة تقدير ومحبة خالصة، دون طلب أو وعد أو مناسبة.", msg: "ليس عليك أن تفعل شيئاً لتستحق التقدير، ولا تحتاج أن يكون هناك يوم مميز حتى أخبرك أنك شخص مميز بالنسبة لي." }
+      ]
+    };
+
+    const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    const now = new Date();
+    const minYear = now.getFullYear();
+    const minMonth = now.getMonth() + 1;
+    const minDay = now.getDate();
+
+    let totalBoxes = 12;
+    let currentIdx = 0;
+    let entries = [];
+    let orderId = '';
+    let STORAGE_KEY = 'apricity_story_draft_default';
+    let START_TIME_KEY = 'apricity_story_start_default';
+
+    window.onload = function() {
+      const params = new URLSearchParams(window.location.search);
+      const storyParam = params.get('story') || (window.location.hash.startsWith('#story=') ? window.location.hash.replace('#story=', '') : '');
+
+      if (storyParam) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(storyParam))));
+          if (Array.isArray(decoded)) {
+            entries = decoded;
+          } else {
+            entries = decoded.entries || [];
+            orderId = decoded.order || '';
+          }
+          totalBoxes = entries.length;
+          document.getElementById('policyBar').classList.add('hidden');
+          document.getElementById('backEditBtn').classList.add('hidden');
+          showSummary();
+          return;
+        } catch (e) {}
+      }
+
+      orderId = (params.get('order') || '').trim();
+      const suffix = orderId ? ('_ord_' + orderId) : '_default';
+      STORAGE_KEY = 'apricity_story_draft' + suffix;
+      START_TIME_KEY = 'apricity_story_start' + suffix;
+
+      if (orderId) {
+        const bStart = document.getElementById('orderBadgeStart');
+        bStart.textContent = 'رقم الطلب: #' + orderId;
+        bStart.classList.remove('hidden');
+      }
+
+      const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+      const renewDays = parseInt(params.get('renew'), 10);
+
+      if (renewDays > 0) {
+        const customStart = Date.now() - (sevenDaysMs - (renewDays * 24 * 60 * 60 * 1000));
+        localStorage.setItem(START_TIME_KEY, customStart.toString());
+        params.delete('renew');
+        const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+        window.history.replaceState({}, '', cleanUrl);
+      }
+
+      let startTime = localStorage.getItem(START_TIME_KEY);
+      if (!startTime) {
+        startTime = Date.now().toString();
+        localStorage.setItem(START_TIME_KEY, startTime);
+      }
+
+      const elapsed = Date.now() - parseInt(startTime, 10);
+      if (elapsed > sevenDaysMs) {
+        document.getElementById('policyBar').textContent = 'انتهت مهلة التعديل المتاحة';
+        document.getElementById('stepStart').classList.add('hidden');
+        document.getElementById('stepExpired').classList.remove('hidden');
+        return;
+      }
+
+      const remMs = sevenDaysMs - elapsed;
+      const remDays = Math.floor(remMs / (24 * 60 * 60 * 1000));
+      const remHours = Math.floor((remMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+      const timeText = remDays > 0 ? `${remDays} أيام و${remHours} ساعة` : `${remHours} ساعة`;
+      document.getElementById('policyBar').textContent = `⏳ متاح للتعديل والحفظ — الوقت المتبقي: ${timeText}`;
+
+      const pkgParam = parseInt(params.get('pkg'), 10);
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            entries = parsed;
+            totalBoxes = entries.length;
+            document.getElementById('pkgLabel').textContent = `باقة ${totalBoxes} أشهر (${totalBoxes} تجربة) — مسودة محفوظة`;
+            document.getElementById('startBtn').textContent = 'متابعة إكمال مسودتي المحفوظة';
+            return;
+          }
+        } catch (e) {}
+      }
+
+      if (pkgParam === 6 || pkgParam === 12) {
+        totalBoxes = pkgParam;
+        document.getElementById('pkgLabel').textContent = `باقة ${totalBoxes} أشهر (${totalBoxes} تجربة)`;
+      } else {
+        document.getElementById('pkgLabel').classList.add('hidden');
+        document.getElementById('manualPkgBox').classList.remove('hidden');
+        document.getElementById('startBtn').classList.add('hidden');
+      }
+    };
+
+    function selectPkg(count) {
+      totalBoxes = count;
+      beginEditor();
+    }
+
+    function beginEditor() {
+      if (entries.length !== totalBoxes) {
+        entries = Array.from({ length: totalBoxes }, () => ({
+          type: 'date', day: '', month: '', year: '', note: '', msg: ''
+        }));
+      }
+      document.getElementById('stepStart').classList.add('hidden');
+      document.getElementById('stepEditor').classList.remove('hidden');
+      loadEnv();
+    }
+
+    function setTimingType(type) {
+      entries[currentIdx].type = type;
+      ['date', 'month', 'any'].forEach(t => {
+        document.getElementById('opt-' + t).classList.toggle('active', t === type);
+      });
+      renderDateSelectors();
+      renderIdeas();
+      validateStep();
+      saveDraft();
+    }
+
+    function renderDateSelectors() {
+      const item = entries[currentIdx];
+      const box = document.getElementById('dateFieldsBox');
+      const noteInput = document.getElementById('extraNote');
+
+      let yearOpts = `<option value="">السنة</option>`;
+      for (let y = minYear; y <= minYear + 4; y++) {
+        yearOpts += `<option value="${y}" ${item.year == y ? 'selected' : ''}>${y}</option>`;
+      }
+
+      const selYear = parseInt(item.year, 10);
+      let monthOpts = `<option value="">الشهر</option>`;
+      for (let m = 1; m <= 12; m++) {
+        if (selYear === minYear && m < minMonth) continue;
+        monthOpts += `<option value="${m}" ${item.month == m ? 'selected' : ''}>${monthsAr[m - 1]}</option>`;
+      }
+
+      if (item.type === 'any') {
+        box.innerHTML = `
+          <div class="date-selectors cols-2">
+            <select id="selYear" onchange="onDateChange()">${yearOpts}</select>
+            <select id="selMonth" onchange="onDateChange()">${monthOpts}</select>
+          </div>
+        `;
+        noteInput.placeholder = 'عبارة اختيارية (مثال: افتحه عندما تشتاق لي، أو في يومٍ متعب)';
+      } else {
+        const selMonth = parseInt(item.month, 10);
+        const daysInMonth = (selYear && selMonth) ? new Date(selYear, selMonth, 0).getDate() : 31;
+        let dayOpts = `<option value="">اليوم</option>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          if (selYear === minYear && selMonth === minMonth && d < minDay) continue;
+          dayOpts += `<option value="${d}" ${item.day == d ? 'selected' : ''}>${d}</option>`;
+        }
+        box.innerHTML = `
+          <div class="date-selectors cols-3">
+            <select id="selYear" onchange="onDateChange()">${yearOpts}</select>
+            <select id="selMonth" onchange="onDateChange()">${monthOpts}</select>
+            <select id="selDay" onchange="onDateChange()">${dayOpts}</select>
+          </div>
+        `;
+        noteInput.placeholder = item.type === 'date'
+          ? 'اسم المناسبة (مثال: يوم ميلادك، ذكرى زواجنا)'
+          : 'ملاحظة اختيارية لتجهيز بداية الشهر';
+      }
+    }
+
+    function onDateChange() {
+      const item = entries[currentIdx];
+      item.year = document.getElementById('selYear').value;
+      item.month = document.getElementById('selMonth').value;
+      if (item.type !== 'any' && document.getElementById('selDay')) {
+        item.day = document.getElementById('selDay').value;
+      } else {
+        item.day = '';
+      }
+      if (parseInt(item.year, 10) === minYear && parseInt(item.month, 10) < minMonth) item.month = '';
+      if (item.type !== 'any' && parseInt(item.year, 10) === minYear && parseInt(item.month, 10) === minMonth && parseInt(item.day, 10) < minDay) item.day = '';
+      renderDateSelectors();
+      validateStep();
+      saveDraft();
+    }
+
+    function renderIdeas() {
+      const type = entries[currentIdx].type;
+      const list = library[type];
+      const box = document.getElementById('ideasBox');
+      box.innerHTML = list.map((it, idx) => `
+        <div class="idea-item">
+          <div class="idea-title">${it.title}</div>
+          <div class="idea-desc">${it.desc}</div>
+          <span class="idea-use" onclick="applyIdea('${type}', ${idx})">+ أضف لمسودتي</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleIdeas() {
+      document.getElementById('ideasBox').classList.toggle('open');
+    }
+
+    function applyIdea(type, idx) {
+      const area = document.getElementById('envMessage');
+      const addition = library[type][idx].msg;
+      area.value = area.value.trim() ? area.value.trim() + '\n\n' + addition : addition;
+      document.getElementById('ideasBox').classList.remove('open');
+      handleInput();
+    }
+
+    function handleInput() {
+      entries[currentIdx].note = document.getElementById('extraNote').value;
+      entries[currentIdx].msg = document.getElementById('envMessage').value;
+      validateStep();
+      saveDraft();
+    }
+
+    function validateStep() {
+      const item = entries[currentIdx];
+      const hasDate = item.type === 'any'
+        ? (item.year !== '' && item.month !== '')
+        : (item.year !== '' && item.month !== '' && item.day !== '');
+      const hasMsg = item.msg.trim().length > 0;
+      document.getElementById('nextBtn').disabled = !(hasDate && hasMsg);
+    }
+
+    function saveDraft() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function saveAndNotify() {
+      saveDraft();
+      document.getElementById('draftMsg').textContent = 'تم حفظ مسودتك في هذا المتصفح ✓ يمكنك إغلاق الصفحة والعودة لإكمالها خلال المهلة المتاحة.';
+    }
+
+    function loadEnv() {
+      const item = entries[currentIdx];
+      const ordTag = orderId ? ` | طلب #${orderId}` : '';
+      document.getElementById('envCounter').textContent = `التجربة ${currentIdx + 1} من ${totalBoxes}${ordTag}`;
+      document.getElementById('envHeading').textContent = `الظرف رقم (${currentIdx + 1})`;
+      document.getElementById('extraNote').value = item.note || '';
+      document.getElementById('envMessage').value = item.msg || '';
+      document.getElementById('draftMsg').textContent = '';
+      ['date', 'month', 'any'].forEach(t => {
+        document.getElementById('opt-' + t).classList.toggle('active', t === item.type);
+      });
+      renderDateSelectors();
+      renderIdeas();
+      validateStep();
+      document.getElementById('prevBtn').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').textContent = currentIdx === totalBoxes - 1 ? 'إنهاء وعرض الملخص' : 'التالي';
+    }
+
+    function nextEnv() {
+      saveDraft();
+      if (currentIdx < totalBoxes - 1) {
+        currentIdx++;
+        loadEnv();
+      } else {
+        showSummary();
+      }
+    }
+
+    function prevEnv() {
+      saveDraft();
+      if (currentIdx > 0) {
+        currentIdx--;
+        loadEnv();
+      }
+    }
+
+    function formatTiming(e) {
+      const mName = e.month ? monthsAr[parseInt(e.month, 10) - 1] : '';
+      if (e.type === 'date') return `📅 تاريخ محدد: ${e.day} ${mName} ${e.year}` + (e.note ? ` (${e.note})` : '');
+      if (e.type === 'month') return `🌙 بداية الشهر: ${e.day} ${mName} ${e.year}` + (e.note ? ` (${e.note})` : '');
+      return `✨ افتح متى شئت: ${mName} ${e.year}` + (e.note ? ` (${e.note})` : '');
+    }
+
+    function showSummary() {
+      document.getElementById('stepStart').classList.add('hidden');
+      document.getElementById('stepEditor').classList.add('hidden');
+      document.getElementById('stepSummary').classList.remove('hidden');
+
+      if (orderId) {
+        const bSum = document.getElementById('orderBadgeSummary');
+        bSum.textContent = 'رقم الطلب: #' + orderId + ' — باقة ' + totalBoxes + ' أظرف';
+        bSum.classList.remove('hidden');
+      }
+
+      document.getElementById('summaryList').innerHTML = entries.map((e, idx) => `
+        <div class="summary-item">
+          <div class="summary-head">الظرف (${idx + 1}) — ${formatTiming(e)}</div>
+          <div class="summary-body">${e.msg}</div>
+        </div>
+      `).join('');
+    }
+
+    function buildShareUrl() {
+      const payload = orderId ? { order: orderId, entries: entries } : entries;
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      return baseUrl + '?story=' + encodeURIComponent(encoded);
+    }
+
+    function sendToWhatsApp() {
+      const fullLink = buildShareUrl();
+      const ordText = orderId ? `رقم الطلب: #${orderId}\n` : '';
+      const msg = `مرحباً APRICITY 🤍\nأنهيت إعداد رسائل «حكاية كل شهر» (${totalBoxes} أظرف).\n${ordText}رابط الرسائل جاهز للطباعة:\n${fullLink}`;
+      const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function contactForRenew() {
+      const ordText = orderId ? ` لطلب رقم #${orderId}` : '';
+      const msg = `مرحباً APRICITY 🤍\nانتهت مهلة التعديل الخاصة بـ «حكاية كل شهر»${ordText}، أرجو تمديد الوقت لإكمال رسائلي.`;
+      const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function copyShareLink() {
+      const fullLink = buildShareUrl();
+      navigator.clipboard.writeText(fullLink).then(() => {
+        document.getElementById('copyFeedback').textContent = 'تم نسخ الرابط بنجاح! يمكنك حفظه في ملاحظاتك ✓';
+      });
+    }
+
+    function editAgain() {
+      document.getElementById('stepSummary').classList.add('hidden');
+      document.getElementById('stepEditor').classList.remove('hidden');
+      loadEnv();
+    }
+  </script>
+</body>
+</html>

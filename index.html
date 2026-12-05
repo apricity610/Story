@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APRICITY | حكاية كل شهر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ivory: #EAE2D5;
+      --ivory-light: #F4EFE6;
+      --sage: #A4AD98;
+      --sage-dark: #7E8872;
+      --ink: #3B3A36;
+      --ink-soft: #68655E;
+      --border: rgba(126, 136, 114, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.75;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* الهوية العلوية */
+    header {
+      text-align: center;
+      padding: 20px 10px 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .sun-mark {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 10px;
+      color: var(--sage-dark);
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--sage-dark);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    /* البطاقات */
+    .card {
+      background-color: var(--ivory-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    /* خطوات البدء */
+    .steps {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .steps li {
+      position: relative;
+      padding-right: 28px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .steps li span.num {
+      position: absolute;
+      right: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--sage);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* الأزرار */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--sage-dark);
+      color: #F9F7F2;
+      margin-top: 14px;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--sage-dark);
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    .calendar-controls {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="date"], input[type="text"], textarea {
+      width: 100%;
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--sage-dark);
+    }
+
+    /* مساحة الذكريات الشهرية */
+    .privacy-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--sage-dark);
+      background-color: rgba(164, 173, 152, 0.18);
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .month-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--ivory);
+      color: var(--ink-soft);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: var(--sage-dark);
+      color: #fff;
+      border-color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    .tab-btn.has-data::after {
+      content: "•";
+      display: block;
+      line-height: 0.5;
+      color: var(--sage-dark);
+    }
+
+    .tab-btn.active.has-data::after {
+      color: #fff;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .save-status {
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      margin-top: 6px;
+      min-height: 20px;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    footer a {
+      color: var(--sage-dark);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- الهوية -->
+    <header>
+      <svg class="sun-mark" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 34 A20 20 0 0 1 52 34" />
+        <line x1="6" y1="34" x2="58" y2="34" />
+        <line x1="32" y1="6" x2="32" y2="11" />
+        <line x1="16" y1="12" x2="19.5" y2="15.5" />
+        <line x1="48" y1="12" x2="44.5" y2="15.5" />
+        <line x1="9" y1="23" x2="13.5" y2="24.5" />
+        <line x1="55" y1="23" x2="50.5" y2="24.5" />
+      </svg>
+      <div class="brand-name">APRICITY</div>
+      <div class="tagline">every moment, meaningful</div>
+    </header>
+
+    <!-- رسالة الترحيب والتعليمات -->
+    <section class="card">
+      <h1>أهلاً بك في «حكاية كل شهر»</h1>
+      <p>
+        بعض اللحظات تستحق أن تُعاش مرتين؛ مرةً حين تحدث، ومرةً حين نعود لقراءتها بعد عام. صُمّم هذا الصندوق ليكون مساحة دافئة تجمع اثني عشر شهراً من تفاصيلك ورسائلك.
+      </p>
+      <ul class="steps">
+        <li><span class="num">1</span>اختر يوم البداية دون التقيد ببداية السنة، ودوّن التاريخ في الخانة المخصصة في كتيّبك.</li>
+        <li><span class="num">2</span>في كل شهر، اكتب رسالتك أو أبرز ذكرى مررت بها في الكتيّب أو في مساحتك الخاصة أدناه.</li>
+        <li><span class="num">3</span>ضع تذكاراً صغيراً أو صورة داخل الظرف الأخضر المخصص للشهر، وثبّته على حبل الذكريات بالمشبك الخشبي.</li>
+      </ul>
+    </section>
+
+    <!-- التذكير الشهري -->
+    <section class="card">
+      <h2>تذكيرك الشهري</h2>
+      <p>حدّد تاريخ أول ذكرى لك، وسنضيف تنبيهاً هادئاً في تقويم جوالك يتكرر كل شهر لمدة 12 شهراً.</p>
+      <div class="calendar-controls">
+        <div>
+          <label for="startDate">تاريخ البداية (الشهر الأول):</label>
+          <input type="date" id="startDate" />
+        </div>
+        <button class="btn btn-primary" onclick="downloadCalendarReminder()">
+          إضافة تذكير 12 شهراً إلى التقويم
+        </button>
+      </div>
+    </section>
+
+    <!-- مساحة الذكريات الخاصة -->
+    <section class="card">
+      <h2>مساحتك الخاصة للذكريات</h2>
+      <div class="privacy-badge">محفوظة على جهازك فقط بخصوصية تامة</div>
+      <p style="margin-bottom: 14px;">اختر رقم الشهر لتدوين مسودتك أو رسالتك الخاصة قبل نقلها للكتيّب، أو للاحتفاظ بنسخة رقمية منها:</p>
+
+      <div class="month-tabs" id="monthTabs"></div>
+
+      <div style="margin-bottom: 10px;">
+        <label for="monthTitle">عنوان الشهر أو تاريخه (مثال: الشهر الأول — ديسمبر):</label>
+        <input type="text" id="monthTitle" placeholder="اكتب التاريخ أو عنواناً للشهر..." oninput="autoSave()" />
+      </div>
+
+      <div>
+        <label for="monthNote">رسالتك أو ذكرى هذا الشهر:</label>
+        <textarea id="monthNote" placeholder="اكتب هنا ما تودّ أن تتذكره من هذا الشهر..." oninput="autoSave()"></textarea>
+      </div>
+
+      <div class="save-status" id="saveStatus">تم الحفظ تلقائياً على جهازك</div>
+
+      <button class="btn btn-outline" onclick="exportMemories()">
+        حفظ نسخة نصية من جميع ذكرياتي
+      </button>
+    </section>
+
+    <footer>
+      <p>صُنع بحب ليكون أثر اللحظة باقياً</p>
+      <a href="https://instagram.com/apricity_610" target="_blank" rel="noopener">@apricity_610</a>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'apricity_monthly_story_v1';
+    let currentMonth = 1;
+    let memories = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+    // تعيين تاريخ اليوم كقيمة افتراضية للتقويم
+    const dateInput = document.getElementById('startDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+
+    // إنشاء أزرار الأشهر من 1 إلى 12
+    function renderTabs() {
+      const tabsContainer = document.getElementById('monthTabs');
+      tabsContainer.innerHTML = '';
+      for (let i = 1; i <= 12; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (i === currentMonth ? ' active' : '');
+        const hasContent = memories[i] && (memories[i].title || memories[i].note);
+        if (hasContent) btn.classList.add('has-data');
+        btn.textContent = 'شهر ' + i;
+        btn.onclick = () => selectMonth(i);
+        tabsContainer.appendChild(btn);
+      }
+    }
+
+    function selectMonth(monthNum) {
+      currentMonth = monthNum;
+      const data = memories[monthNum] || { title: '', note: '' };
+      document.getElementById('monthTitle').value = data.title;
+      document.getElementById('monthNote').value = data.note;
+      document.getElementById('saveStatus').textContent = '';
+      renderTabs();
+    }
+
+    function autoSave() {
+      const title = document.getElementById('monthTitle').value;
+      const note = document.getElementById('monthNote').value;
+      memories[currentMonth] = { title, note };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+      document.getElementById('saveStatus').textContent = 'تم الحفظ تلقائياً على جهازك ✓';
+      renderTabs();
+    }
+
+    // توليد ملف تقويم .ics متكرر لمدة 12 شهراً
+    function downloadCalendarReminder() {
+      const selectedDate = document.getElementById('startDate').value;
+      if (!selectedDate) {
+        alert('يرجى اختيار تاريخ البداية أولاً.');
+        return;
+      }
+
+      const cleanDate = selectedDate.replace(/-/g, '');
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//APRICITY//Hikayat Kul Shahr//AR',
+        'BEGIN:VEVENT',
+        'UID:apricity-' + Date.now() + '@apricity610',
+        'DTSTAMP:' + nowStamp,
+        'DTSTART:' + cleanDate + 'T200000',
+        'DTEND:' + cleanDate + 'T203000',
+        'RRULE:FREQ=MONTHLY;COUNT=12',
+        'SUMMARY:موعد تدوين ذكرى الشهر — APRICITY',
+        'DESCRIPTION:حان وقت كتابة رسالة هذا الشهر وحفظ تذكارك في ظرفك الأخضر (حكاية كل شهر).',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT15M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:تذكير حكاية كل شهر - APRICITY',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'APRICITY-Monthly-Reminder.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // تصدير جميع الذكريات كملف نصي
+    function exportMemories() {
+      let text = 'APRICITY — حكاية كل شهر\nevery moment, meaningful\n==============================\n\n';
+      let hasAny = false;
+
+      for (let i = 1; i <= 12; i++) {
+        const entry = memories[i];
+        if (entry && (entry.title || entry.note)) {
+          hasAny = true;
+          text += `الشهر ${i}${entry.title ? ' (' + entry.title + ')' : ''}:\n`;
+          text += `${entry.note || '—'}\n\n------------------------------\n\n`;
+        }
+      }
+
+      if (!hasAny) {
+        alert('لم تكتب أي ذكرى بعد لتصديرها.');
+        return;
+      }
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'My-Apricity-Memories.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // تشغيل أولي
+    selectMonth(1);
+  </script>
+</body>
+</html>
